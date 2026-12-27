@@ -1,0 +1,131 @@
+{
+  "schema": "ai-video-authoring/v3",
+  "title": "Deterministic multi-track audio mix",
+  "canvas": {
+    "width": 320,
+    "height": 180,
+    "fps": 24
+  },
+  "assets": {},
+  "scene_templates": {
+    "mix": {
+      "parameters": {},
+      "frames": 96,
+      "background": "#102C3A",
+      "items": [
+        {
+          "type": "layer",
+          "id": "accent",
+          "template": {
+            "source": {
+              "type": "rectangle",
+              "fill": "#31B3A8"
+            },
+            "transform": {
+              "x": 0.08,
+              "y": 0.18,
+              "width": 0.16,
+              "height": 0.02
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "title",
+          "template": {
+            "source": {
+              "type": "text",
+              "text": "NARRATION + MUSIC + SFX",
+              "color": "#F4F5EE",
+              "font_size": 0.06
+            },
+            "transform": {
+              "x": 0.08,
+              "y": 0.28,
+              "width": 0.84,
+              "height": 0.2
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "note",
+          "template": {
+            "source": {
+              "type": "text",
+              "text": "Explicit fades and role-based ducking.",
+              "color": "#A9CFCA",
+              "font_size": 0.032
+            },
+            "transform": {
+              "x": 0.08,
+              "y": 0.58,
+              "width": 0.84,
+              "height": 0.12
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "mix",
+      "template": "mix"
+    }
+  ],
+  "audio_timeline": {
+    "schema": "ai-video-audio-timeline/v1",
+    "tracks": [
+      {
+        "id": "voice",
+        "role": "narration",
+        "path": "audio/narration.wav",
+        "sha256": "5843873e1316283ec15e03c85b448add32a960ccca9794c94fffbbc668303342",
+        "start_frame": 0,
+        "trim_start_frame": 0,
+        "trim_end_frame": 72,
+        "gain": 0.8,
+        "fade_in_frames": 3,
+        "fade_out_frames": 3
+      },
+      {
+        "id": "bed",
+        "role": "music",
+        "path": "audio/music.wav",
+        "sha256": "baa045ee421fb196103e787fe6dbb31c176aac7a8bdff8fe18d139d9ac0ae754",
+        "start_frame": 0,
+        "trim_start_frame": 0,
+        "trim_end_frame": 96,
+        "gain": 0.55,
+        "fade_in_frames": 12,
+        "fade_out_frames": 12
+      },
+      {
+        "id": "cue",
+        "role": "sfx",
+        "path": "audio/sfx.wav",
+        "sha256": "fefc31a26fcb8cd0e7df2d19a104aac79baad0c217854f47f6bd5498e4d429a7",
+        "start_frame": 48,
+        "trim_start_frame": 0,
+        "trim_end_frame": 12,
+        "gain": 0.7,
+        "fade_in_frames": 1,
+        "fade_out_frames": 2
+      }
+    ],
+    "ducking": [
+      {
+        "roles": [
+          "music"
+        ],
+        "start_frame": 6,
+        "end_frame": 72,
+        "gain": 0.35
+      }
+    ],
+    "normalization": "attenuate-peak",
+    "target_peak": 0.9,
+    "clipping": "error"
+  }
+}

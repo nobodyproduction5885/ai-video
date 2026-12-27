@@ -1,0 +1,103 @@
+{
+  "schema": "ai-video-authoring/v2",
+  "title": "Crop and anchor comparison",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "fonts": {
+    "body": {
+      "path": "fonts/supplied.ttf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rights_acknowledged": false
+    }
+  },
+  "assets": {
+    "picture": {
+      "type": "image",
+      "path": "assets/picture.png"
+    }
+  },
+  "scene_templates": {
+    "main": {
+      "frames": 120,
+      "background": "#112436",
+      "items": [
+        {
+          "type": "layer",
+          "id": "heading",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "Same image. Different framing.",
+              "font_size": 0.054,
+              "color": "#E8F1E9"
+            },
+            "layout": {
+              "x": 0.06,
+              "y": 0.055,
+              "width": 0.88,
+              "height": 0.15
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "crop-0",
+          "template": {
+            "source": {
+              "type": "styled-image",
+              "asset": "picture",
+              "fit": "cover",
+              "anchor_x": 0,
+              "radius": 0.08
+            },
+            "layout": {
+              "x": 0.5,
+              "y": 0.55,
+              "width": 0.88,
+              "height": 0.57,
+              "anchor_x": 0.5,
+              "anchor_y": 0.5,
+              "columns": 2,
+              "column": 0,
+              "gap_x": 0.04
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "crop-1",
+          "template": {
+            "source": {
+              "type": "styled-image",
+              "asset": "picture",
+              "fit": "cover",
+              "anchor_x": 1,
+              "radius": 0.08
+            },
+            "layout": {
+              "x": 0.5,
+              "y": 0.55,
+              "width": 0.88,
+              "height": 0.57,
+              "anchor_x": 0.5,
+              "anchor_y": 0.5,
+              "columns": 2,
+              "column": 1,
+              "gap_x": 0.04
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "main"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "ai-video-project/v2",
+  "title": "Two uploaded illustrations",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "assets": {
+    "vista-one": {
+      "type": "image",
+      "path": "assets/warm.png"
+    },
+    "vista-two": {
+      "type": "image",
+      "path": "assets/cool.png"
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "frames": 120,
+      "background": "#F4F2E9",
+      "layers": [
+        {
+          "id": "number",
+          "source": {
+            "type": "text",
+            "text": "01 / STILL IMAGES",
+            "color": "#152A3A",
+            "font_size": 0.035
+          },
+          "transform": {
+            "x": 0.06,
+            "y": 0.075,
+            "width": 0.85,
+            "height": 0.08
+          }
+        },
+        {
+          "id": "picture",
+          "source": {
+            "type": "asset",
+            "asset": "vista-one",
+            "fit": "cover"
+          },
+          "transform": {
+            "x": 0.42,
+            "y": 0.2,
+            "width": 0.53,
+            "height": 0.65
+          },
+          "easing": "ease_in_out",
+          "keyframes": [
+            {
+              "frame": 0,
+              "x": 0.52,
+              "opacity": 0
+            },
+            {
+              "frame": 24,
+              "x": 0.42,
+              "opacity": 1
+            },
+            {
+              "frame": 119,
+              "x": 0.38
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "source": {
+            "type": "text",
+            "text": "A new\npoint of view.",
+            "color": "#152A3A",
+            "font_size": 0.085
+          },
+          "transform": {
+            "x": 0.06,
+            "y": 0.26,
+            "width": 0.35,
+            "height": 0.4
+          }
+        },
+        {
+          "id": "foot",
+          "source": {
+            "type": "text",
+            "text": "Same engine. Different JSON and artwork.",
+            "color": "#152A3A",
+            "font_size": 0.03
+          },
+          "transform": {
+            "x": 0.06,
+            "y": 0.9,
+            "width": 0.88,
+            "height": 0.065
+          }
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "frames": 120,
+      "background": "#173849",
+      "layers": [
+        {
+          "id": "picture",
+          "source": {
+            "type": "asset",
+            "asset": "vista-two",
+            "fit": "contain"
+          },
+          "transform": {
+            "x": 0.05,
+            "y": 0.12,
+            "width": 0.55,
+            "height": 0.7
+          },
+          "easing": "ease_in_out",
+          "keyframes": [
+            {
+              "frame": 0,
+              "opacity": 0
+            },
+            {
+              "frame": 20,
+              "opacity": 1
+            },
+            {
+              "frame": 119,
+              "rotation": -2
+            }
+          ]
+        },
+        {
+          "id": "title",
+          "source": {
+            "type": "text",
+            "text": "Your assets.\nYour timing.",
+            "color": "#E1EEE5",
+            "font_size": 0.075
+          },
+          "transform": {
+            "x": 0.64,
+            "y": 0.28,
+            "width": 0.32,
+            "height": 0.4
+          }
+        },
+        {
+          "id": "foot",
+          "source": {
+            "type": "text",
+            "text": "Change the recipe, not the renderer.",
+            "color": "#E1EEE5",
+            "font_size": 0.03
+          },
+          "transform": {
+            "x": 0.06,
+            "y": 0.9,
+            "width": 0.88,
+            "height": 0.065
+          }
+        }
+      ]
+    }
+  ]
+}

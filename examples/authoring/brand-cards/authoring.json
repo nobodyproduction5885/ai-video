@@ -1,0 +1,162 @@
+{
+  "schema": "ai-video-authoring/v1",
+  "title": {
+    "$var": "project_title"
+  },
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "assets": {},
+  "variables": {
+    "project_title": {
+      "type": "text",
+      "value": "Reusable brand cards"
+    },
+    "accent": {
+      "type": "color",
+      "value": "#38B7AC"
+    },
+    "dark": {
+      "type": "color",
+      "value": "#173849"
+    },
+    "light": {
+      "type": "color",
+      "value": "#EAF2EE"
+    },
+    "scene_frames": {
+      "type": "frames",
+      "value": 96
+    }
+  },
+  "components": {
+    "heading": {
+      "parameters": {
+        "text": {
+          "type": "text"
+        },
+        "foreground": {
+          "type": "color"
+        },
+        "accent": {
+          "type": "color",
+          "default": {
+            "$var": "accent"
+          }
+        }
+      },
+      "items": [
+        {
+          "type": "layer",
+          "id": "accent",
+          "template": {
+            "source": {
+              "type": "rectangle",
+              "fill": {
+                "$param": "accent"
+              }
+            },
+            "transform": {
+              "x": 0.08,
+              "y": 0.16,
+              "width": 0.12,
+              "height": 0.018
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "title",
+          "template": {
+            "source": {
+              "type": "text",
+              "text": {
+                "$param": "text"
+              },
+              "color": {
+                "$param": "foreground"
+              },
+              "font_size": 0.085
+            },
+            "transform": {
+              "x": 0.08,
+              "y": 0.24,
+              "width": 0.84,
+              "height": 0.28
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scene_templates": {
+    "card": {
+      "parameters": {
+        "headline": {
+          "type": "text"
+        },
+        "background": {
+          "type": "color"
+        },
+        "foreground": {
+          "type": "color"
+        }
+      },
+      "frames": {
+        "$var": "scene_frames"
+      },
+      "background": {
+        "$param": "background"
+      },
+      "items": [
+        {
+          "type": "component",
+          "component": "heading",
+          "id": "hero",
+          "with": {
+            "text": {
+              "$param": "headline"
+            },
+            "foreground": {
+              "$param": "foreground"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "cards",
+      "template": "card",
+      "repeat": [
+        {
+          "id": "opening",
+          "with": {
+            "headline": "One layout. Different data.",
+            "background": {
+              "$var": "dark"
+            },
+            "foreground": {
+              "$var": "light"
+            }
+          }
+        },
+        {
+          "id": "closing",
+          "with": {
+            "headline": "Compile rules into video.",
+            "background": {
+              "$var": "light"
+            },
+            "foreground": {
+              "$var": "dark"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

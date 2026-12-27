@@ -1,0 +1,125 @@
+{
+  "schema": "ai-video-authoring/v2",
+  "title": "Explicit typography and gradients",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "fonts": {
+    "body": {
+      "path": "fonts/supplied.ttf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rights_acknowledged": false
+    }
+  },
+  "assets": {},
+  "scene_templates": {
+    "main": {
+      "frames": 144,
+      "background": "#112436",
+      "items": [
+        {
+          "type": "layer",
+          "id": "panel",
+          "template": {
+            "source": {
+              "type": "panel",
+              "fill": {
+                "start": "#183A56",
+                "end": "#286D70",
+                "axis": "horizontal"
+              },
+              "radius": 0.08,
+              "shadow": {
+                "blur": 0.015,
+                "x": 0.008,
+                "y": 0.015
+              }
+            },
+            "layout": {
+              "x": 0.5,
+              "y": 0.5,
+              "width": 0.92,
+              "height": 0.82,
+              "anchor_x": 0.5,
+              "anchor_y": 0.5
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "eyebrow",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "RULE-BASED / LOCAL / REPEATABLE",
+              "font_size": 0.023,
+              "color": "#9BD6C4",
+              "letter_spacing": 0.12
+            },
+            "layout": {
+              "x": 0.13,
+              "y": 0.19,
+              "width": 0.72,
+              "height": 0.1
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "title",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "Typography,\nunder your control.",
+              "font_size": 0.082,
+              "color": "#F5F1DD",
+              "line_height": 1.25,
+              "stroke_width": 0.025,
+              "stroke_color": "#133041",
+              "shadow": {
+                "blur": 0.01,
+                "x": 0.004,
+                "y": 0.008
+              }
+            },
+            "layout": {
+              "x": 0.13,
+              "y": 0.32,
+              "width": 0.74,
+              "height": 0.35
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "foot",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "Caf\u00e9 / \u03a9  |  Supplied fonts. Saved instructions.",
+              "font_size": 0.024,
+              "color": "#B1DACE"
+            },
+            "layout": {
+              "x": 0.13,
+              "y": 0.75,
+              "width": 0.73,
+              "height": 0.08
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "main"
+    }
+  ]
+}

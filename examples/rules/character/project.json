@@ -1,0 +1,399 @@
+{
+  "schema": "ai-video-project/v2",
+  "title": "Rule-based character production",
+  "canvas": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "assets": {
+    "sprite": {
+      "type": "sequence",
+      "fps": 24,
+      "frames": [
+        {
+          "path": "assets/open.png",
+          "ticks": 90
+        },
+        {
+          "path": "assets/closed.png",
+          "ticks": 3
+        },
+        {
+          "path": "assets/open.png",
+          "ticks": 3
+        }
+      ]
+    }
+  },
+  "audio": {
+    "path": "audio/cue.wav",
+    "start_frame": 6,
+    "gain": 0.6
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "frames": 192,
+      "background": "#F4F5EE",
+      "caption": "Built from simple shapes.",
+      "layers": [
+        {
+          "id": "accent",
+          "source": {
+            "type": "rectangle",
+            "fill": "#31B3A8"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.08,
+            "width": 0.1,
+            "height": 0.009
+          }
+        },
+        {
+          "id": "heading",
+          "source": {
+            "type": "text",
+            "text": "Built from simple shapes.",
+            "color": "#17384B",
+            "font_size": 0.067
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.12,
+            "width": 0.86,
+            "height": 0.13
+          }
+        },
+        {
+          "id": "ground",
+          "source": {
+            "type": "line",
+            "fill": "#17384B55"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.84,
+            "width": 0.86,
+            "height": 0.01
+          }
+        },
+        {
+          "id": "shadow",
+          "source": {
+            "type": "ellipse",
+            "fill": "#10243326"
+          },
+          "transform": {
+            "x": 0.10500000000000001,
+            "y": 0.785,
+            "width": 0.24,
+            "height": 0.045
+          }
+        },
+        {
+          "id": "subject",
+          "source": {
+            "type": "asset",
+            "asset": "sprite",
+            "end_mode": "loop",
+            "fit": "contain"
+          },
+          "transform": {
+            "x": 0.08,
+            "y": 0.33,
+            "width": 0.29,
+            "height": 0.49
+          },
+          "easing": "ease_in_out",
+          "keyframes": [
+            {
+              "frame": 0,
+              "y": 0.35,
+              "opacity": 0
+            },
+            {
+              "frame": 18,
+              "y": 0.33,
+              "opacity": 1
+            },
+            {
+              "frame": 66,
+              "y": 0.31
+            },
+            {
+              "frame": 114,
+              "y": 0.33
+            },
+            {
+              "frame": 162,
+              "y": 0.31
+            },
+            {
+              "frame": 191,
+              "y": 0.33
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "source": {
+            "type": "text",
+            "text": "The original idea. Sharper artwork and controlled timing.",
+            "color": "#17384B",
+            "font_size": 0.028
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.9,
+            "width": 0.86,
+            "height": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "frames": 192,
+      "background": "#193B50",
+      "caption": "Motion follows explicit rules.",
+      "layers": [
+        {
+          "id": "accent",
+          "source": {
+            "type": "rectangle",
+            "fill": "#31B3A8"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.08,
+            "width": 0.1,
+            "height": 0.009
+          }
+        },
+        {
+          "id": "heading",
+          "source": {
+            "type": "text",
+            "text": "Motion follows explicit rules.",
+            "color": "#F4F5EE",
+            "font_size": 0.067
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.12,
+            "width": 0.86,
+            "height": 0.13
+          }
+        },
+        {
+          "id": "ground",
+          "source": {
+            "type": "line",
+            "fill": "#F4F5EE55"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.84,
+            "width": 0.86,
+            "height": 0.01
+          }
+        },
+        {
+          "id": "shadow",
+          "source": {
+            "type": "ellipse",
+            "fill": "#10243326"
+          },
+          "transform": {
+            "x": 0.375,
+            "y": 0.785,
+            "width": 0.24,
+            "height": 0.045
+          }
+        },
+        {
+          "id": "subject",
+          "source": {
+            "type": "asset",
+            "asset": "sprite",
+            "end_mode": "loop",
+            "fit": "contain"
+          },
+          "transform": {
+            "x": 0.35,
+            "y": 0.33,
+            "width": 0.29,
+            "height": 0.49
+          },
+          "easing": "ease_in_out",
+          "keyframes": [
+            {
+              "frame": 0,
+              "y": 0.35,
+              "opacity": 0
+            },
+            {
+              "frame": 18,
+              "y": 0.33,
+              "opacity": 1
+            },
+            {
+              "frame": 66,
+              "y": 0.31
+            },
+            {
+              "frame": 114,
+              "y": 0.33
+            },
+            {
+              "frame": 162,
+              "y": 0.31
+            },
+            {
+              "frame": 191,
+              "y": 0.33
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "source": {
+            "type": "text",
+            "text": "Position, opacity and image playback are saved instructions.",
+            "color": "#F4F5EE",
+            "font_size": 0.028
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.9,
+            "width": 0.86,
+            "height": 0.06
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "frames": 192,
+      "background": "#D8EEE5",
+      "caption": "Same inputs. Repeatable production.",
+      "layers": [
+        {
+          "id": "accent",
+          "source": {
+            "type": "rectangle",
+            "fill": "#31B3A8"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.08,
+            "width": 0.1,
+            "height": 0.009
+          }
+        },
+        {
+          "id": "heading",
+          "source": {
+            "type": "text",
+            "text": "Same inputs. Repeatable production.",
+            "color": "#17384B",
+            "font_size": 0.067
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.12,
+            "width": 0.86,
+            "height": 0.13
+          }
+        },
+        {
+          "id": "ground",
+          "source": {
+            "type": "line",
+            "fill": "#17384B55"
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.84,
+            "width": 0.86,
+            "height": 0.01
+          }
+        },
+        {
+          "id": "shadow",
+          "source": {
+            "type": "ellipse",
+            "fill": "#10243326"
+          },
+          "transform": {
+            "x": 0.635,
+            "y": 0.785,
+            "width": 0.24,
+            "height": 0.045
+          }
+        },
+        {
+          "id": "subject",
+          "source": {
+            "type": "asset",
+            "asset": "sprite",
+            "end_mode": "loop",
+            "fit": "contain"
+          },
+          "transform": {
+            "x": 0.61,
+            "y": 0.33,
+            "width": 0.29,
+            "height": 0.49
+          },
+          "easing": "ease_in_out",
+          "keyframes": [
+            {
+              "frame": 0,
+              "y": 0.35,
+              "opacity": 0
+            },
+            {
+              "frame": 18,
+              "y": 0.33,
+              "opacity": 1
+            },
+            {
+              "frame": 66,
+              "y": 0.31
+            },
+            {
+              "frame": 114,
+              "y": 0.33
+            },
+            {
+              "frame": 162,
+              "y": 0.31
+            },
+            {
+              "frame": 191,
+              "y": 0.33
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "source": {
+            "type": "text",
+            "text": "No model calls. No separate editor. A portable project.",
+            "color": "#17384B",
+            "font_size": 0.028
+          },
+          "transform": {
+            "x": 0.07,
+            "y": 0.9,
+            "width": 0.86,
+            "height": 0.06
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-studio"
+version = "0.12.0"
+description = "Local rule-based video production with portable inputs and verified deliveries."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+  "pillow>=10.1.0",
+  "pydantic>=2.10,<3",
+]
+
+[project.optional-dependencies]
+# Font parsing is compile-time only; resolved productions still need only core dependencies.
+typography = ["fonttools>=4.50,<5"]
+# The production CLI does not import these. Install legacy to use the old studio.
+legacy = [
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "jinja2>=3.1.0",
+  "opencv-python>=4.8.0",
+  "numpy>=1.24.0",
+  "moviepy>=1.0.3",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.0",
+]
+ai = ["ollama>=0.3.0"] # Legacy experiments only; composition never calls a model.
+# Keep all historical dependencies available to the complete local test collection.
+dev = [
+  "fonttools>=4.50,<5",
+  "black>=24.8.0",
+  "mypy>=2.3.0",
+  "pytest>=8.3.0",
+  "pytest-cov>=4.1.0",
+  "httpx>=0.27.0",
+  "tomli>=2.0; python_version < '3.11'",
+  "ruff>=0.6.0",
+  "pre-commit>=3.8.0",
+  "fastapi>=0.115.0",
+  "uvicorn>=0.30.0",
+  "jinja2>=3.1.0",
+  "opencv-python>=4.8.0",
+  "numpy>=1.24.0",
+  "moviepy>=1.0.3",
+  "python-dotenv>=1.0.1",
+  "rich>=13.7.0",
+]
+
+[project.scripts]
+ai-video = "app.composition.__main__:main"
+ai-video-style = "app.composition.style_tools:main"
+ai-video-workbench = "app.workbench.server:main"
+video-studio = "app.studio.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+"app.studio" = ["static/*", "templates/*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "I", "UP"]
+ignore = ["E203", "B008"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+combine-as-imports = true
+lines-after-imports = 2
+
+[tool.mypy]
+python_version = "3.10"
+explicit_package_bases = true
+# Parse newer dependency stubs while keeping repository code targeted at Python 3.10.
+native_parser = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]

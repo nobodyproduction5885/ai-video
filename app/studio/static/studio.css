@@ -1,0 +1,78 @@
+/* Video Studio - Additional Styles */
+/* This file can be used for additional custom styles beyond the inline ones */
+
+.video-studio-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.video-studio-nav {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1rem 0;
+}
+
+.video-studio-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.video-studio-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.video-studio-nav a:hover {
+    text-decoration: underline;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.template-selector {
+    margin: 1rem 0;
+}
+
+.template-selector select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.template-selector select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

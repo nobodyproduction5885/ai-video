@@ -1,0 +1,30 @@
+{
+  "project_type": "video_editor",
+  "supported_formats": [
+    "mp4",
+    "avi",
+    "mov",
+    "webm",
+    "mkv",
+    "flv",
+    "wmv"
+  ],
+  "ai_features": [
+    "scene_detection",
+    "keyframe_extraction",
+    "quality_analysis",
+    "auto_edit",
+    "color_correction",
+    "stabilization",
+    "denoise",
+    "upscale",
+    "compression",
+    "format_conversion"
+  ],
+  "processing_tools": [
+    "metadata_extraction",
+    "thumbnail_generation",
+    "batch_processing",
+    "video_analysis"
+  ]
+}

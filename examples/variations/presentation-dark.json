@@ -1,0 +1,62 @@
+{
+  "schema": "ai-video-variation/v1",
+  "base_plan_sha256": "f50052c00dcc94998b8369e9e503db84046bb2b976cbf52a9d3a944b5bf94572",
+  "changes": [
+    {
+      "scope": "production",
+      "patch": {
+        "title": "A reusable production: revised presentation"
+      }
+    },
+    {
+      "scope": "scene",
+      "scene": "opening",
+      "patch": {
+        "background": "#152B3C"
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "opening",
+      "layer": "number",
+      "patch": {
+        "source": {
+          "color": "#A5DAD1"
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "opening",
+      "layer": "title",
+      "patch": {
+        "source": {
+          "text": "A clearer\npoint of view.",
+          "color": "#EEF5F1"
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "opening",
+      "layer": "foot",
+      "patch": {
+        "source": {
+          "color": "#A5DAD1",
+          "text": "A saved variation. The same original artwork."
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "closing",
+      "layer": "title",
+      "patch": {
+        "source": {
+          "text": "Rules.\nNot guesses.",
+          "color": "#F5D18D"
+        }
+      }
+    }
+  ]
+}

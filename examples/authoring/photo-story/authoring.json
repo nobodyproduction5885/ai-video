@@ -1,0 +1,141 @@
+{
+  "schema": "ai-video-authoring/v1",
+  "title": "Asset-slot photo story",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "assets": {
+    "hero": {
+      "type": "image",
+      "path": "assets/warm.png"
+    }
+  },
+  "variables": {
+    "accent": {
+      "type": "color",
+      "value": "#F2CB7B"
+    },
+    "dark": {
+      "type": "color",
+      "value": "#152B3C"
+    }
+  },
+  "components": {
+    "photo-card": {
+      "parameters": {
+        "photo": {
+          "type": "asset"
+        },
+        "label": {
+          "type": "text"
+        },
+        "x": {
+          "type": "number",
+          "default": 0.08
+        }
+      },
+      "items": [
+        {
+          "type": "layer",
+          "id": "photo",
+          "template": {
+            "source": {
+              "type": "asset",
+              "asset": {
+                "$asset": "photo"
+              },
+              "fit": "cover"
+            },
+            "transform": {
+              "x": {
+                "$param": "x"
+              },
+              "y": 0.2,
+              "width": 0.52,
+              "height": 0.62
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "label",
+          "template": {
+            "source": {
+              "type": "text",
+              "text": {
+                "$param": "label"
+              },
+              "color": {
+                "$var": "accent"
+              },
+              "font_size": 0.055
+            },
+            "transform": {
+              "x": 0.64,
+              "y": 0.36,
+              "width": 0.3,
+              "height": 0.2
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scene_templates": {
+    "photo": {
+      "parameters": {
+        "photo": {
+          "type": "asset"
+        },
+        "label": {
+          "type": "text"
+        },
+        "background": {
+          "type": "color",
+          "default": {
+            "$var": "dark"
+          }
+        }
+      },
+      "frames": 120,
+      "background": {
+        "$param": "background"
+      },
+      "items": [
+        {
+          "type": "component",
+          "component": "photo-card",
+          "id": "card",
+          "with": {
+            "photo": {
+              "$asset": "photo"
+            },
+            "label": {
+              "$param": "label"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "photo",
+      "with": {
+        "photo": "hero",
+        "label": "SUPPLIED ASSET"
+      }
+    },
+    {
+      "id": "closing",
+      "template": "photo",
+      "with": {
+        "photo": "hero",
+        "label": "SAME ENGINE"
+      }
+    }
+  ]
+}

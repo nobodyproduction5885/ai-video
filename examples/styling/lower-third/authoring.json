@@ -1,0 +1,95 @@
+{
+  "schema": "ai-video-authoring/v2",
+  "title": "Styled lower third",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "fps": 24
+  },
+  "fonts": {
+    "body": {
+      "path": "fonts/supplied.ttf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rights_acknowledged": false
+    }
+  },
+  "assets": {},
+  "scene_templates": {
+    "main": {
+      "frames": 96,
+      "background": "#112436",
+      "items": [
+        {
+          "type": "layer",
+          "id": "band",
+          "template": {
+            "source": {
+              "type": "panel",
+              "fill": {
+                "start": "#0B222CE0",
+                "end": "#276269E8",
+                "axis": "horizontal"
+              },
+              "radius": 0.07,
+              "border_color": "#6DBAA0",
+              "border_width": 0.009
+            },
+            "layout": {
+              "x": 0.07,
+              "y": 0.55,
+              "width": 0.86,
+              "height": 0.32
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "name",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "Morgan Lee",
+              "font_size": 0.07,
+              "color": "#FFFFFF",
+              "vertical": "baseline",
+              "baseline": 0.75
+            },
+            "layout": {
+              "x": 0.12,
+              "y": 0.58,
+              "width": 0.68,
+              "height": 0.11
+            }
+          }
+        },
+        {
+          "type": "layer",
+          "id": "description",
+          "template": {
+            "source": {
+              "type": "styled-text",
+              "font": "body",
+              "text": "Rule-based production / Caf\u00e9",
+              "font_size": 0.032,
+              "color": "#B8DDC9",
+              "letter_spacing": 0.06
+            },
+            "layout": {
+              "x": 0.12,
+              "y": 0.73,
+              "width": 0.68,
+              "height": 0.1
+            }
+          }
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "main"
+    }
+  ]
+}

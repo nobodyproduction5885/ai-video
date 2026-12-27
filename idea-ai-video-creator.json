@@ -1,0 +1,50 @@
+﻿{
+    "Repo Name":  "ai-video-creator",
+    "Idea Name":  "ai-video-creator",
+    "Original Name":  "AI Video Creator",
+    "Source Keys":  [
+                        "catalog",
+                        "full"
+                    ],
+    "Category":  "Entertainment \u0026 Media",
+    "Tech Focus":  "AI",
+    "Target Audience":  "Creators and entertainment consumers",
+    "Status":  "Keep",
+    "Originality (1-5)":  "4.8",
+    "Leverage (1-5)":  "4.4",
+    "Product Potential (1-5)":  "3",
+    "Average Score":  "4.07",
+    "Composite Score":  "3.44",
+    "Complexity (1-5)":  4,
+    "Market Potential (1-5)":  3,
+    "Ethical Impact (1-5)":  3,
+    "Priority":  "P2",
+    "Stage":  "Prototype",
+    "Tags":  [
+                 "ai",
+                 "entertainment",
+                 "media",
+                 "video creation",
+                 "content",
+                 "personalization"
+             ],
+    "Risk Notes":  "General product risk: unclear demand, delivery scope, and technical unknowns.",
+    "Validation Signals":  "Launch waitlist; run 15 user interviews; A/B test onboarding; target day-7 retention \u003e20%.",
+    "Short Description":  "AI Video Creator provides a comprehensive workbench for video content creation, from ideation to distribution, leveraging AI copilots for personalized and optimized engagement.",
+    "Notes":  "Strong leverage and originality; pursue refinement.",
+    "Notes / Edge":  "Leverages personalization and automation via AI",
+    "Key features":  [
+                         "Video creator workbench for ideation, scripting, production assets, and distribution calendars.",
+                         "Live-ops tooling to coordinate content drops, promotions, and community interactions.",
+                         "Personalization models with AI copilots tailoring content to real-time fan signals."
+                     ],
+    "Impact":  "Keeps audiences engaged longer, opens new monetization beats, and shortens the content iteration loop for Creators and entertainment consumers.",
+    "Business Model":  "Freemium prosumer app with optional subscription; explore marketplace/affiliate where relevant.",
+    "Key Metrics":  "Activation, retention, satisfaction (NPS), and revenue conversion rates.",
+    "MVP Scope":  "Implement video creator workbench for ideation and scripting; add live-ops tooling for distribution coordination.",
+    "Primary Users":  "Creators and entertainment consumers",
+    "Merged_From":  [
+                        "ai-video-creator"
+                    ],
+    "Merge_Size":  1
+}

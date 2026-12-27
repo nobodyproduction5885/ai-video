@@ -1,0 +1,62 @@
+{
+  "schema": "ai-video-variation/v1",
+  "base_plan_sha256": "cdc17165d61873289ca448ca00b113744274459928da432025cf07ea7dae5363",
+  "changes": [
+    {
+      "scope": "production",
+      "patch": {
+        "title": "Saved rules: a second diagram treatment"
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "process",
+      "layer": "input",
+      "patch": {
+        "source": {
+          "fill": "#D9B878"
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "process",
+      "layer": "rules",
+      "patch": {
+        "source": {
+          "fill": "#9DCFD2"
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "process",
+      "layer": "output",
+      "patch": {
+        "source": {
+          "fill": "#A6C9A4"
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "process",
+      "layer": "heading",
+      "patch": {
+        "source": {
+          "text": "Reuse the engine. Change the rules."
+        }
+      }
+    },
+    {
+      "scope": "layer",
+      "scene": "process",
+      "layer": "summary",
+      "patch": {
+        "source": {
+          "text": "A new treatment, without a new implementation."
+        }
+      }
+    }
+  ]
+}
