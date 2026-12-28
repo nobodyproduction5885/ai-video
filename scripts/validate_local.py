@@ -70,7 +70,7 @@ def policy_errors(root: Path) -> list[str]:
             errors.append("Only the reviewed public source workflow is allowed.")
         else:
             data = approved.read_bytes().replace(b"\r\n", b"\n")
-            if hashlib.sha256(data).hexdigest() != "1612409946ee1d71c6238c42b5bf11406446a47c75949ad8bbadde532c4b6b1f":
+            if hashlib.sha256(data).hexdigest() != "5dd707f9f75bc2a204cc38e07e1fc71bdeed121592c498f4769d3a508c754601":
                 errors.append("Review the public workflow before updating its SHA-256 digest.")
     for name in (".github/dependabot.yml", ".github/dependabot.yaml"):
         path = root / name
