@@ -1,25 +1,37 @@
 # AI Video
 
-Assemble video from explicit editing instructions and source media.
+**Application** · Source under review
 
-## Source overview
+Assemble video from editing instructions and source media. Private handoff verification is unavailable in this edition.
 
-The workspace includes `app/`, `tests/`, `contracts/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `pyproject.toml`, `requirements.txt` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`examples/authoring/brand-cards/authoring.json`](examples/authoring/brand-cards/authoring.json).
 
-## Local data
+Use a generated clip with known duration. Review the timeline and export to a new folder. The workbench and Python engine have separate dependencies. Clean temporary renders after checking the result.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+A Python wheel covers one component. Use synthetic media and keep previews on loopback. The supplied local server configuration can listen beyond this computer.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Private integration revisions are unconfigured. Do not use this edition for verified handoffs until the integration owners supply and validate matching revisions.
-- Build the Python wheel with python -m build --wheel.
+## Check the source
+
+Use Node 24.18 or a compatible later 24.x release and `pnpm@10.24.0`. See [package scripts](workbench/package.json) for the available checks. Start in a clean checkout at the repository root.
+
+```sh
+cd workbench
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build
+```
+
+The workbench lives under `workbench/`. Local Make and Compose previews use loopback. Treat the uploads, projects and rendered media directories as private.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-MIT. See the root license file for the applicable terms. Third-party material retains its own terms.
+[MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.
