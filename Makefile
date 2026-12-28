@@ -19,7 +19,7 @@ setup: ## Full development setup
 	@echo "Then run: make install"
 
 dev: ## Start development server
-	uvicorn app.studio.web:app --reload --host 0.0.0.0 --port 8000
+	uvicorn app.studio.web:app --reload --host 127.0.0.1 --port 8000
 
 test: ## Run tests
 	pytest -v --cov=app --cov-report=html --cov-report=term
