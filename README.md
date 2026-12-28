@@ -20,6 +20,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
+GitHub Actions checks documentation and automation policy, then runs the workbench type checks, tests and production build. These jobs use no private media and do not validate rendering or deployment.
+
 Use Node 24.18 or a compatible later 24.x release and `pnpm@10.24.0`. See [package scripts](workbench/package.json) for the available checks. Start in a clean checkout at the repository root.
 
 ```sh

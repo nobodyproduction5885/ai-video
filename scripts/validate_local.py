@@ -62,16 +62,20 @@ EXCLUDE = {
 def policy_errors(root: Path) -> list[str]:
     errors = []
     workflows = root / ".github/workflows"
-    if (
-        workflows.is_symlink()
-        or workflows.is_file()
-        or (workflows.is_dir() and any(p.is_file() or p.is_symlink() for p in workflows.rglob("*")))
-    ):
-        errors.append("GitHub Actions workflows are permanently prohibited in this repository.")
+    approved = workflows / "public-source.yml"
+    if workflows.is_symlink() or (workflows.exists() and not workflows.is_dir()):
+        errors.append("Expected an ordinary workflow directory.")
+    elif workflows.is_dir() and any(workflows.iterdir()):
+        if list(workflows.iterdir()) != [approved] or approved.is_symlink() or not approved.is_file():
+            errors.append("Only the reviewed public source workflow is allowed.")
+        else:
+            data = approved.read_bytes().replace(b"\r\n", b"\n")
+            if hashlib.sha256(data).hexdigest() != "5dd707f9f75bc2a204cc38e07e1fc71bdeed121592c498f4769d3a508c754601":
+                errors.append("Review the public workflow before updating its SHA-256 digest.")
     for name in (".github/dependabot.yml", ".github/dependabot.yaml"):
         path = root / name
         if path.exists() or path.is_symlink():
-            errors.append("Hosted dependency automation is not part of this local-only workflow.")
+            errors.append("Hosted dependency automation is outside this source check.")
     return errors
 
 

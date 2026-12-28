@@ -413,14 +413,21 @@ def test_authoring_cli_and_deep_verification(tmp_path):
         assert isinstance(json.loads(result.stdout), dict)
 
 
-def test_local_policy_rejects_all_workflow_files(tmp_path):
+def test_local_policy_only_accepts_reviewed_workflow(tmp_path):
     from scripts.validate_local import policy_errors
 
     assert policy_errors(tmp_path) == []
     workflows = tmp_path / ".github/workflows"
     workflows.mkdir(parents=True)
     (workflows / "release.yml").write_text("name: forbidden")
-    assert "permanently prohibited" in policy_errors(tmp_path)[0]
+    assert "Only the reviewed" in policy_errors(tmp_path)[0]
+    (workflows / "release.yml").unlink()
+    approved = workflows / "public-source.yml"
+    source = Path(__file__).resolve().parents[1] / ".github/workflows/public-source.yml"
+    approved.write_bytes(source.read_bytes())
+    assert policy_errors(tmp_path) == []
+    approved.write_text("permissions: write-all")
+    assert policy_errors(tmp_path)
 
 
 def test_local_runner_reports_missing_tool_as_blocked(tmp_path, monkeypatch):
